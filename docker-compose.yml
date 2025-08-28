@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    ports:
+      - "8123:8000"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - DATABASE_URL=sqlite:///./data/genai_training_hub.db
+      - SECRET_KEY=your-secret-key-change-in-production-please
+      - ADMIN_EMAIL=admin@gbt.com
+      - CORS_ORIGINS=http://localhost:3000,http://localhost:8123
+      - APP_ENV=development
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
